@@ -1,0 +1,76 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4; /* Fondo suave del body */
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+main {
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Alinea arriba para evitar problemas de altura */
+    min-height: 70vh; /* Asegura que la página sea alta */
+}
+
+
+header {
+    background-color: #0040ff; /* Azul Fuerte (basado en la imagen) */
+    color: white;
+    padding: 20px 5%; /* Ajuste de padding */
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo-container .logo {
+    width: 80px; /* Ajusta el tamaño del logo */
+    height: auto;
+    background-color: white; /* Fondo blanco del logo */
+    padding: 5px;
+    margin-right: 15px;
+}
+
+.logo-container h1 {
+    font-size: 2em;
+    margin: 0;
+    line-height: 1;
+}
+
+.logo-container h2 {
+    font-size: 0.9em;
+    margin: 0;
+    font-weight: normal;
+    opacity: 0.8;
+}
+
+/* Imagen de métodos de pago */
+.logos-pago {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.logos-pago img {
+  width: 160px;
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  opacity: 0.95;
+}
+
+
+footer {
+    background-color: #0830e2;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/icono.png" type="image/x-icon">
+  <title>Corban Tecnologias - Pago Directo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="img/Logo.png" alt="Logo de Corban Tecnologias" class="logo">
+      <div>
+        <h1>Corban Tecnologias</h1>
+        <h2>La Metrópolis de la Computación</h2>
+      </div>
+    </div>
+  </header>
+  
+  <main>
+    <h2>Pago Directo</h2>
+
+    <div>
+      <h3>PC de Escritorio Lenovo Thinkcentre M700</h3>
+      <p><strong>Precio Original:</strong> <span id="precio-original">$14,500.00</span> MXN</p>
+      <p><strong>Descuento Aplicado:</strong> 17% OFF</p>
+      <p><strong>Precio Final:</strong> <span id="precio-final">$12,000.00</span> MXN</p>
+
+      <div>
+        <label for="meses">Selecciona tu plan de pago:</label>
+        <select id="meses" onchange="calcularMensualidad()">
+          <option value="1">Pago Único</option>
+          <option value="3">3 Meses sin Intereses</option>
+          <option value="6">6 Meses sin Intereses</option>
+          <option value="12">12 Meses sin Intereses</option>
+        </select>
+      </div>
+
+      <div>
+        <h4>Total a Pagar: <span id="total-pagar">$12,000.00 MXN</span></h4>
+        <p id="mensualidad"></p>
+      </div>
+
+      <button type="button" class="boton-verde" onclick="realizarPago()">Pagar Ahora</button>
+      <button type="button" class="boton-verde" onclick="cancelar()">Cancelar</button>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Corban Tecnologias - Todos los derechos reservados</p>
+    <p>Contacto: 913 332 6064</p>
+  </footer>
+
+  <script>
+    function calcularMensualidad() {
+      const precioFinal = 12000.00;
+      const meses = parseInt(document.getElementById('meses').value);
+      const totalPagar = precioFinal.toLocaleString('es-MX', {style: 'currency', currency: 'MXN'});
+
+      if (meses > 1) {
+        const mensualidad = (precioFinal / meses).toFixed(2);
+        document.getElementById('mensualidad').textContent = `${meses} pagos de ${Number(mensualidad).toLocaleString('es-MX', {style: 'currency', currency: 'MXN'})}`;
+      } else {
+        document.getElementById('mensualidad').textContent = '';
+      }
+
+      document.getElementById('total-pagar').textContent = totalPagar;
+    }
+
+      function realizarPago() {
+      window.location.href = "pagorealizado.html";
+    }
+
+    function cancelar() {
+      window.location.href = "ventas.html";
+    }
+    
+  </script>
+</body>
+</html>

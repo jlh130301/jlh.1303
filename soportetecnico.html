@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+ <meta charset="UTF-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+ <link rel="icon" href="img/icono.png" type="image/x-icon">
+
+ <title>Soporte Técnico | Corban Tecnologias</title>
+
+ <link rel="stylesheet" href="style5.css">
+</head>
+
+<body>
+
+<header>
+<div class="logo-container">
+<img src="img/Logo.png" alt="Logo" class="logo">
+<h1>Corban Tecnologias</h1>
+
+ <h2>La Metrópolis de la Computación</h2>
+ </div>
+</header>
+
+ <nav>
+    <div class="nav-links-container"> 
+         <a href="#" id="btn-equipos">Equipos</a>
+     <a href="soporte.html">Soporte Técnico</a>
+     <a href="carrito.html">Carrito (<span id="contador-carrito">0</span>)</a>
+    </div>
+ </nav>
+
+ <main>
+<div class="formulario-container">
+ <h2>Solicitud de Soporte Técnico</h2>
+      <p>Por favor, complete el siguiente formulario para describir su problema. Uno de nuestros técnicos se pondrá en contacto pronto.</p>
+
+<form id="formSoporte" action="#" method="POST" enctype="multipart/form-data">
+ <div class="form-group">
+ <label for="nombre">Nombre Completo del Cliente:</label>
+ <input type="text" id="nombre" name="nombre" required>
+</div>
+
+ <div class="form-group">
+ <label for="telefono">Número de Teléfono:</label>
+ <input type="tel" id="telefono" name="telefono" required pattern="[0-9]{10}" title="Debe ser un número de teléfono válido de 10 dígitos.">
+ </div>
+
+<div class="form-group">
+<label for="descripcion">Descripción Detallada del Problema:</label>
+<textarea id="descripcion" name="descripcion" rows="5" required></textarea>
+ </div>
+
+<div class="form-group">
+<label for="imagenes">Adjuntar Imágenes (opcional):</label>
+ <input type="file" id="imagenes" name="imagenes[]" multiple accept="image/*"> </div>
+
+ <button type="submit" class="btn-submit">Enviar Solicitud</button>
+</form>
+ </div>
+ </main>
+
+ <footer>
+ <p>© 2025 Corban Tecnologias - Todos los derechos reservados</p>
+ </footer>
+
+ <script>
+      document.getElementById('formSoporte').addEventListener('submit', function(e) {
+          // Si no hay un script de backend real, previene el envío
+          e.preventDefault(); 
+          alert('¡Solicitud enviada! Nos pondremos en contacto contigo pronto. (Nota: Se necesita un script de servidor para el envío real de datos.)');
+          // e.currentTarget.submit(); // Descomentar esta línea si tienes un backend configurado.
+      });
+  </script>
+</body>
+</html>

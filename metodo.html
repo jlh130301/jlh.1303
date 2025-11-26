@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Método de Pago | Corban Tecnologias</title>
+  <link rel="stylesheet" href="style6.css">
+</head>
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="img/Logo.png" alt="Logo" class="logo">
+      <h1>Corban Tecnologias</h1>
+      <h2>La Metropolis De La Computacion</h2>
+    </div>
+  </header>
+
+  <main>
+    <section class="metodo-pago-form">
+      <h2>Agregar Método de Pago</h2>
+      <form id="form-pago">
+        <label for="tarjeta">Número de tarjeta:</label>
+        <input type="text" id="tarjeta" name="tarjeta" placeholder="XXXX-XXXX-XXXX-XXXX" maxlength="19" required>
+
+        <label for="fecha">Fecha de vencimiento:</label>
+        <input type="month" id="fecha" name="fecha" required>
+
+        <label for="cvv">CVV:</label>
+        <input type="text" id="cvv" name="cvv" maxlength="3" required>
+
+        <button type="submit">Guardar Método de Pago</button>
+      </form>
+
+      <div id="mensaje" style="margin-top:1rem; color:green; font-weight:bold;"></div>
+
+      <!-- Imagen con logos de métodos de pago -->
+      <div class="logos-pago" style="margin-top:2rem; text-align:center;">
+        <img src="img/metodo.jpg" alt="Métodos de pago aceptados" style="max-width:30%; height:auto;">
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Corban Tecnologias. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById("form-pago");
+    const mensaje = document.getElementById("mensaje");
+
+    form.addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const tarjeta = document.getElementById("tarjeta").value.trim();
+      const fecha = document.getElementById("fecha").value;
+      const cvv = document.getElementById("cvv").value.trim();
+
+      if (tarjeta === "" || fecha === "" || cvv === "") {
+        mensaje.style.color = "red";
+        mensaje.textContent = "Por favor completa todos los campos.";
+        return;
+      }
+
+      // Guardar localmente (simulación)
+      const metodoPago = { tarjeta, fecha, cvv };
+      localStorage.setItem("metodoPago", JSON.stringify(metodoPago));
+
+      mensaje.style.color = "green";
+      mensaje.textContent = "Método de pago guardado correctamente.";
+
+      // Opcional: redirigir de vuelta al perfil
+      setTimeout(() => {
+        window.location.href = "index.html"; // tu página principal
+      }, 2000);
+    });
+  </script>
+</body>
+</html>

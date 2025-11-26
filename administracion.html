@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- icono -->
+  <link rel="icon" href="img/icono.png" type="image/x-icon">
+  <!-- Titulo -->
+  <title>Panel de Administración | Corban Tecnologias</title>
+  <!-- CSS -->
+  <link rel="stylesheet" href="style6.css">
+</head>
+
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="img/Logo.png" alt="Logo" class="logo">
+      <h1>Corban Tecnologias</h1>
+
+      <h2>La Metropolis De La Computacion</h2>
+    </div>
+  </header>
+
+  <main>
+    <!-- Formulario de alta -->
+    <section>
+      <h3>Dar de alta producto</h3>
+      <form id="productForm">
+        <label>Categoría:
+          <select id="categoria" required>
+            <option value="">Seleccione...</option>
+            <option value="PC">PC de Escritorio</option>
+            <option value="Laptop">Laptop</option>
+            <option value="Gamer">Equipo Gamer</option>
+            <option value="Monitor">Monitor</option>
+            <option value="Accesorio">Accesorio</option>
+            <option value="Componente">Componente</option>
+          </select>
+        </label><br>
+
+        <label>Nombre:
+          <input type="text" id="nombre" required>
+        </label><br>
+
+        <label>Precio:
+          <input type="number" id="precio" required>
+        </label><br>
+
+        <label>Stock:
+          <input type="number" id="stock" required>
+        </label><br>
+
+        <label>Descripción:
+          <textarea id="descripcion"></textarea>
+        </label><br>
+
+        <label>Imagen:
+          <input type="text" id="imagen" placeholder="ruta/imagen.jpg">
+        </label><br>
+
+        <button type="submit">Agregar Producto</button>
+      </form>
+    </section>
+
+    <!-- Tabla de productos -->
+    <section>
+      <h3>Productos registrados</h3>
+      <table border="1" id="productTable">
+        <thead>
+          <tr>
+            <th>Categoría</th>
+            <th>Nombre</th>
+            <th>Precio</th>
+            <th>Stock</th>
+            <th>Descripción</th>
+            <th>Imagen</th>
+            <th>Acciones</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- Aquí se insertan dinámicamente los productos -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Corban Tecnologias - Todos los derechos reservados</p>
+  </footer>
+
+  <script>
+    const form = document.getElementById('productForm');
+    const tableBody = document.querySelector('#productTable tbody');
+    let productos = [];
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+
+      const producto = {
+        categoria: document.getElementById('categoria').value,
+        nombre: document.getElementById('nombre').value,
+        precio: document.getElementById('precio').value,
+        stock: document.getElementById('stock').value,
+        descripcion: document.getElementById('descripcion').value,
+        imagen: document.getElementById('imagen').value
+      };
+
+      productos.push(producto);
+      renderTable();
+      form.reset();
+    });
+
+    function renderTable() {
+      tableBody.innerHTML = '';
+      productos.forEach((p, index) => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+          <td>${p.categoria}</td>
+          <td>${p.nombre}</td>
+          <td>$${p.precio}</td>
+          <td>${p.stock}</td>
+          <td>${p.descripcion}</td>
+          <td><img src="${p.imagen}" alt="${p.nombre}" width="50"></td>
+          <td>
+            <button onclick="editarProducto(${index})">Editar</button>
+            <button onclick="eliminarProducto(${index})">Eliminar</button>
+          </td>
+        `;
+        tableBody.appendChild(row);
+      });
+    }
+
+    function eliminarProducto(index) {
+      productos.splice(index, 1);
+      renderTable();
+    }
+
+    function editarProducto(index) {
+      const p = productos[index];
+      document.getElementById('categoria').value = p.categoria;
+      document.getElementById('nombre').value = p.nombre;
+      document.getElementById('precio').value = p.precio;
+      document.getElementById('stock').value = p.stock;
+      document.getElementById('descripcion').value = p.descripcion;
+      document.getElementById('imagen').value = p.imagen;
+
+      productos.splice(index, 1); // Se elimina temporalmente para reinsertar al guardar
+      renderTable();
+    }
+  </script>
+</body>
+</html>

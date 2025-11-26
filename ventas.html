@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- icono -->
+  <link rel="icon" href="img/icono.png" type="image/x-icon">
+
+  <!-- Titulo -->
+  <title>Corban Tecnologias</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <!-- Bootstrap -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    .btn-regresar {
+      position: absolute;
+      top: 15px;
+      left: 15px;
+      background: #1a1a1a;
+      color: #fff;
+      padding: 10px 14px;
+      font-size: 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.3);
+      transition: 0.2s;
+      z-index: 9999;
+    }
+    .btn-regresar:hover {
+      background: #333;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER PRINCIPAL -->
+  <header>
+    <div class="logo-container">
+      <img src="img/Logo.png" alt="Logo de Corban Tecnologias" class="logo">
+      <div>
+        <h1>Corban Tecnologias</h1>
+        <h2>La Metrópolis de la Computación</h2>
+      </div>
+    </div>
+  </header>
+
+  <!-- Barra de Navegación -->
+ <!-- Barra de Navegación -->
+<div class="navbar">
+  <div class="nav-center">
+    <a href="equipos.html">Equipos</a>
+    <a href="soporte.html">Soporte Técnico</a>
+    <a href="Iniciodesesion.html">Iniciar Sesión</a>
+    <a href="registro.html">Registro</a>
+    <a href="carrito.html">Carrito (<span id="contador-carrito">0</span>)</a>
+    <a href="perfil.html" class="icono-perfil" title="Mi Perfil">
+      <img src="img/perfil.png" alt="Perfil" />
+    </a>
+  </div>
+</div>
+
+
+<!-- Carrusel Bootstrap -->
+<div id="carouselExample" class="carousel slide" data-bs-ride="carousel" data-bs-interval="5000">
+  <div class="carousel-inner">
+    <div class="carousel-item active">
+      <img src="img/Banner1.png" class="d-block w-100" alt="Banner 1">
+    </div>
+    <div class="carousel-item">
+      <img src="img/Banner2.png" class="d-block w-100" alt="Banner 2">
+    </div>
+    <div class="carousel-item">
+      <img src="img/Banner3.png" class="d-block w-100" alt="Banner 3">
+    </div>
+  </div>
+
+  <button class="carousel-control-prev" type="button" data-bs-target="#carouselExample" data-bs-slide="prev">
+    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Anterior</span>
+  </button>
+
+  <button class="carousel-control-next" type="button" data-bs-target="#carouselExample" data-bs-slide="next">
+    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+    <span class="visually-hidden">Siguiente</span>
+  </button>
+</div>
+
+
+  <main>
+    <h2 class="titulo">Productos Destacados</h2>
+    <div class="productos">
+
+      <!-- Laptop Gamer Promocional -->
+      <div class="card-promocional">
+        <img src="img/Laptop_gamer.jpg" alt="Laptop Gamer Alienware">
+        <div class="info-promocional">
+          <h3>Laptop Gamer Alienware</h3>
+          <p class="precio-descuento">
+            <span class="precio-original">$20,498.00</span>
+            <span class="precio-final">$15,873.50 MXN</span>
+            <span class="descuento">25% OFF</span>
+          </p>
+          <p class="mensualidad">12 meses de $6,156.13 con tarjeta de credito</p>
+          <a href="laptop_gamer.html" class="btn-detalle">Ver producto</a>
+        </div>
+      </div>
+
+      <!-- PC de Escritorio Promocional -->
+      <div class="card-promocional">
+        <img src="img/PC.jpg" alt="PC de Escritorio Lenovo Thinkcentre M700">
+        <div class="info-promocional">
+          <h3>PC de Escritorio Lenovo Thinkcentre</h3>
+          <p class="precio-descuento">
+            <span class="precio-original">$24,498.00</span>
+            <span class="precio-final">$17,873.50 MXN</span>
+            <span class="descuento">27% OFF</span>
+          </p>
+          <p class="mensualidad">9 meses de $1,333.33 con tarjeta de credito</p>
+          <a href="pc_escritorio.html" class="btn-detalle">Ver producto</a>
+        </div>
+      </div>
+
+      <!-- Monitor Gamer -->
+      <div class="card-promocional">
+        <img src="img/monito_gamer.jpg" alt="Monitor Gamer LG UltraGear">
+        <div class="info-promocional">
+          <h3>Monitor Gamer LG UltraGear 32”</h3>
+          <p class="precio-descuento">
+            <span class="precio-original">$7,999.00</span>
+            <span class="precio-final">$3,699.00 MXN</span>
+            <span class="descuento">20% OFF</span>
+          </p>
+          <p class="mensualidad">12 meses de $708.25 con tarjeta de crédito</p>
+          <a href="monitor_gamer.html" class="btn-detalle">Ver producto</a>
+        </div>
+      </div>
+
+      <!-- Teclado Logitech -->
+      <div class="card-promocional">
+        <img src="img/teclado logitech.jpg" alt="Teclado Logitech">
+        <div class="info-promocional">
+          <h3>Teclado Logitech”</h3>
+          <p class="precio-descuento">
+            <span class="precio-original">$3,999.00</span>
+            <span class="precio-final">$1,429.00 MXN</span>
+            <span class="descuento">15% OFF</span>
+          </p>
+          <p class="mensualidad">12 meses de $157.25 con tarjeta de crédito</p>
+          <a href="teclado_logitech.html" class="btn-detalle">Ver producto</a>
+        </div>
+      </div>
+
+      <!-- Mouse Gamer -->
+      <div class="card-promocional">
+        <img src="img/mouse gamer.jpeg" alt="Mouse Gamer EWEADN G5">
+        <div class="info-promocional">
+          <h3>Mouse Gamer EWEADN G5</h3>
+          <p class="precio-descuento">
+            <span class="precio-original">$394.00</span>
+            <span class="precio-final">$350.11 MXN</span>
+            <span class="descuento">21% OFF</span>
+          </p>
+          <p class="mensualidad">3 meses de $131.37 con tarjeta de crédito</p>
+          <a href="mouse_gamer.html" class="btn-detalle">Ver producto</a>
+        </div>
+      </div>
+
+      <!-- auriculares hyperx -->
+      <div class="card-promocional">
+        <img src="img/auricular_gamer.jpeg" alt="Auriculares Gamer HyperX Cloud III">
+        <div class="info-promocional">
+          <h3>Auriculares Gamer HyperX Cloud III</h3>
+          <p class="precio-descuento">
+            <span class="precio-original">$3,499.00</span>
+            <span class="precio-final">$2,599.00 MXN</span>
+            <span class="descuento">20% OFF</span>
+          </p>
+          <p class="mensualidad">6 meses de $406.50 con tarjeta de crédito</p>
+          <a href="auriculares_hyperx.html" class="btn-detalle">Ver producto</a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 Corban Tecnologias - Todos los derechos reservados</p>
+    <p>Contacto: 913 332 6064</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

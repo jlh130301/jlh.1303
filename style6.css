@@ -1,0 +1,302 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4; /* Fondo suave del body */
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+main {
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start; /* Alinea arriba para evitar problemas de altura */
+    min-height: 70vh; /* Asegura que la página sea alta */
+}
+
+
+header {
+    background-color: #0040ff; /* Azul Fuerte (basado en la imagen) */
+    color: white;
+    padding: 20px 5%; /* Ajuste de padding */
+    display: flex;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+}
+
+.logo-container .logo {
+    width: 80px; /* Ajusta el tamaño del logo */
+    height: auto;
+    background-color: white; /* Fondo blanco del logo */
+    padding: 5px;
+    margin-right: 15px;
+}
+
+.logo-container h1 {
+    font-size: 2em;
+    margin: 0;
+    line-height: 1;
+}
+
+.logo-container h2 {
+    font-size: 0.9em;
+    margin: 0;
+    font-weight: normal;
+    opacity: 0.8;
+}
+
+/* FORMULARIO DE ALTA */
+main section:first-of-type {
+  background-color: #f4f4f4;
+  padding: 20px;
+  margin: 20px auto;
+  max-width: 800px;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+main section:first-of-type h3 {
+  text-align: center;
+  margin-bottom: 15px;
+  font-size: 1.5em;
+  color: #333;
+}
+
+form label {
+  display: block;
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #444;
+}
+
+form input,
+form select,
+form textarea {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 1em;
+  box-sizing: border-box;
+}
+
+/* =========================
+   PERFIL DE USUARIO
+   ========================= */
+.perfil-usuario {
+  background: #fff;
+  padding: 30px;
+  margin: 20px auto;
+  max-width: 900px;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.perfil-usuario h2 {
+  text-align: center;
+  font-size: 2em;
+  margin-bottom: 25px;
+  color: #0040ff;
+  border-bottom: 2px solid #0040ff;
+  padding-bottom: 10px;
+}
+
+/* Bloques internos */
+.perfil-usuario > div {
+  margin-bottom: 30px;
+  padding: 20px;
+  background: #f9f9fb;
+  border: 1px solid #e5e5ee;
+  border-radius: 8px;
+}
+
+.perfil-usuario h3 {
+  margin-bottom: 15px;
+  font-size: 1.3em;
+  color: #333;
+  border-left: 4px solid #0040ff;
+  padding-left: 8px;
+}
+
+/* =========================
+   FOTO DE PERFIL
+   ========================= */
+.foto-perfil {
+  text-align: center;
+}
+
+.foto-perfil img {
+  display: block;
+  margin: 0 auto 15px auto;
+  width: 150px;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 3px solid #0040ff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+}
+
+.foto-perfil input[type="file"] {
+  margin: 10px 0;
+}
+
+.botones-foto button {
+  background: #0040ff;
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  margin: 5px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.botones-foto button:hover {
+  background: #002bb8;
+}
+
+#btn-eliminar-foto {
+  background: #e53935;
+}
+
+#btn-eliminar-foto:hover {
+  background: #b71c1c;
+}
+
+/* =========================
+   DESCRIPCIÓN
+   ========================= */
+.descripcion-usuario textarea {
+  width: 100%;
+  resize: vertical;
+  min-height: 100px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  padding: 10px;
+  font-size: 1em;
+}
+
+.botones-descripcion {
+  margin-top: 10px;
+}
+
+.botones-descripcion button {
+  background: #0040ff;
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  margin-right: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.botones-descripcion button:hover {
+  background: #002bb8;
+}
+
+#btn-borrar {
+  background: #e53935;
+}
+
+#btn-borrar:hover {
+  background: #b71c1c;
+}
+
+/* =========================
+   FECHA DE NACIMIENTO
+   ========================= */
+.fecha-nacimiento form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.fecha-nacimiento input[type="date"] {
+  padding: 8px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+.fecha-nacimiento button {
+  align-self: flex-start;
+  background: #0040ff;
+  color: #fff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.fecha-nacimiento button:hover {
+  background: #002bb8;
+}
+
+/* =========================
+   MÉTODO DE PAGO / DIRECCIONES
+   ========================= */
+.metodo-pago button,
+.direcciones button {
+  background: #0040ff;
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.3s ease;
+}
+
+.metodo-pago button:hover,
+.direcciones button:hover {
+  background: #002bb8;
+}
+
+/* =========================
+   TRANSACCIONES
+   ========================= */
+.transacciones table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 15px;
+}
+
+.transacciones th,
+.transacciones td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+.transacciones th {
+  background: #0040ff;
+  color: #fff;
+}
+
+.transacciones tr:nth-child(even) {
+  background: #f2f2f2;
+}
+
+.transacciones p {
+  font-style: italic;
+  color: #666;
+}
+
+footer {
+    background-color: #0830e2;
+    color: white;
+    text-align: center;
+    padding: 15px 0;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
+
+
+

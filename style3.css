@@ -1,0 +1,225 @@
+* { box-sizing: border-box; }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  padding: 0;
+  background-color: #f5f5f5;
+  color: #003366;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 30px;
+  background-color: #132aff; 
+  color: white;
+  flex-wrap: wrap;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.logo {
+  width: 80px;    
+  height: auto;
+  max-width: 100%;
+  border-radius: 6px;
+  background: rgba(255,255,255,0.02);
+  padding: 4px;
+}
+
+header h1 {
+  font-size: 1.4em;
+  margin: 0;
+  line-height: 1;
+}
+
+header h2 {
+  font-size: 0.85em;
+  font-weight: normal;
+  margin: 0;
+  opacity: 0.95;
+}
+
+
+nav {
+  background-color: #e6e6e6;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 10px 0;
+  flex-wrap: wrap;
+}
+
+nav a {
+  text-decoration: none;
+  color: #003366;
+  font-weight: bold;
+}
+
+nav a:hover,
+nav a.activo {
+  color: #007bff;
+  border-bottom: 2px solid #007bff;
+}
+
+
+main {
+  max-width: 800px;
+  margin: 40px auto;
+  background: white;
+  padding: 24px;
+  border-radius: 8px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+}
+
+
+.Form-login {
+  max-width: 420px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: stretch;
+  text-align: left;
+}
+
+.Form-login h4 {
+  margin: 6px 0 0 0;
+  color: #003366;
+  font-size: 1.25rem;
+}
+
+.Form-login p {
+  margin: 0;
+  color: #003366;
+  font-size: 0.95rem;
+}
+
+/* Inputs */
+.controls {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #d8d8d8;
+  background: #fff;
+  font-size: 0.95rem;
+  color: #003366;
+  outline: none;
+  transition: box-shadow 0.15s, border-color 0.15s;
+}
+
+.controls::placeholder { color: #9aa6bf; }
+
+.controls:focus {
+  border-color: #007bff;
+  box-shadow: 0 6px 18px rgba(3, 102, 214, 0.08);
+}
+
+
+.botons {
+  width: 48%;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+
+.Form-login .botons:first-of-type {
+  background: #007bff;
+  color: #fff;
+  margin-right: 4%;
+}
+
+.Form-login .botons:last-of-type {
+  background: #e6e6e6;
+  color: #003366;
+}
+
+
+input[type="submit"].botons,
+input[type="reset"].botons {
+  display: inline-block;
+}
+
+
+.Form-login a {
+  color: #007bff;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.Form-login a:hover { text-decoration: underline; }
+
+
+.help-text {
+  font-size: 0.9rem;
+  color: #ff0000;
+  min-height: 18px;
+}
+
+
+footer {
+  background-color: #003366;
+  color: white;
+  text-align: center;
+  padding: 15px 0;
+  margin-top: 30px;
+  border-radius: 0 0 8px 8px;
+}
+
+
+@media screen and (max-width: 600px) {
+  main {
+    margin: 20px 16px;
+    padding: 18px;
+  }
+
+  .logo {
+    width: 64px;
+  }
+
+  .Form-login {
+    max-width: 100%;
+  }
+
+ 
+  .Form-login .botons {
+    width: 100%;
+    margin: 0;
+  }
+
+  .Form-login .botons:first-of-type {
+    margin-bottom: 8px;
+  }
+}
+
+/* Regresar */
+/* Contenedor blanco donde va el botón */
+.contenedor-regresar {
+    width: 100%;
+    background: white;
+    padding: 20px 40px;
+}
+
+/* Botón regresar sin borde */
+.btn-regresar-limpio {
+    text-decoration: none;
+    color: #007bff;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.btn-regresar-limpio:hover {
+    text-decoration: underline;
+}

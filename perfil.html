@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- icono -->
+  <link rel="icon" href="img/icono.png" type="image/x-icon">
+  <!-- Titulo -->
+  <title>Perfil | Corban Tecnologias</title>
+  <!-- CSS -->
+  <link rel="stylesheet" href="style6.css">
+</head>
+
+<body>
+  <header>
+    <div class="logo-container">
+      <img src="img/Logo.png" alt="Logo" class="logo">
+      <h1>Corban Tecnologias</h1>
+      <h2>La Metropolis De La Computacion</h2>
+    </div>
+  </header>
+
+   <a href="ventas.html" class="btn-regresar">← Regresar</a>
+
+  <main>
+    <!-- Perfil de Usuario -->
+    <section class="perfil-usuario">
+      <h2>Perfil de Usuario</h2>
+
+      <!-- Foto de perfil -->
+      <div class="foto-perfil">
+        <h3>Foto de Perfil</h3>
+        <img id="preview-foto" src="" alt="Tu foto de perfil" style="display:none; width:150px; height:150px; object-fit:cover; border-radius:50%; border:2px solid #ccc;">
+        <input type="file" id="input-foto" accept="image/*">
+        <div class="botones-foto">
+          <button onclick="guardarFoto()">Guardar Foto</button>
+          <button onclick="eliminarFoto()" style="display:none;" id="btn-eliminar-foto">Eliminar Foto</button>
+        </div>
+      </div>
+
+      <!-- Cuadro de descripción -->
+      <div class="descripcion-usuario">
+        <h3>Descripción</h3>
+        <textarea id="descripcion" placeholder="Escribe algo sobre ti..." rows="5"></textarea>
+        <div class="botones-descripcion">
+          <button id="btn-guardar" onclick="guardarDescripcion()">Guardar</button>
+          <button id="btn-borrar" onclick="borrarDescripcion()" style="display:none;">Borrar</button>
+        </div>
+      </div>
+
+      <!-- Fecha de nacimiento -->
+      <div class="fecha-nacimiento">
+        <h3>Fecha de Nacimiento</h3>
+        <form>
+          <label for="nacimiento">Selecciona tu fecha de nacimiento:</label>
+          <input 
+            type="date" 
+            id="nacimiento" 
+            name="nacimiento" 
+            min="1900-01-01" 
+            max="2025-11-25">
+          <button type="submit">Guardar Fecha</button>
+        </form>
+      </div>
+
+<!-- Botón Método de Pago -->
+      <div class="metodo-pago">
+  <h3>Método de Pago</h3>
+  <button onclick="window.location.href='metodo.html'">Agregar Método de Pago</button>
+</div>
+
+<!-- Botón Direcciones -->
+<div class="direcciones">
+  <h3>Direcciones</h3>
+  <button onclick="window.location.href='direcciones.html'">Mis Direcciones</button>
+</div>
+      <!-- Transacciones (vacío) -->
+      <div class="transacciones">
+        <h3>Historial de Transacciones</h3>
+        <p>No hay transacciones registradas todavía.</p>
+        <table>
+          <thead>
+            <tr>
+              <th>Fecha</th>
+              <th>Producto</th>
+              <th>Monto</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- Vacío por ahora -->
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 Corban Tecnologias. Todos los derechos reservados.</p>
+  </footer>
+
+  <script>
+    // Método de pago
+    function redirigirPago() {
+      const btn = document.getElementById("btn-pago");
+      btn.textContent = "Método de Pago";
+      window.location.href = "metodo-pago.html";
+    }
+
+    // Descripción
+    function guardarDescripcion() {
+      const textarea = document.getElementById("descripcion");
+      const btnGuardar = document.getElementById("btn-guardar");
+      const btnBorrar = document.getElementById("btn-borrar");
+
+      if (textarea.value.trim() !== "") {
+        localStorage.setItem("descripcionUsuario", textarea.value);
+        btnGuardar.disabled = true;
+        btnBorrar.style.display = "inline-block";
+      }
+    }
+
+    function borrarDescripcion() {
+      const textarea = document.getElementById("descripcion");
+      const btnGuardar = document.getElementById("btn-guardar");
+      const btnBorrar = document.getElementById("btn-borrar");
+
+      textarea.value = "";
+      localStorage.removeItem("descripcionUsuario");
+      btnGuardar.disabled = false;
+      btnBorrar.style.display = "none";
+    }
+
+    // Foto de perfil
+    function guardarFoto() {
+      const input = document.getElementById("input-foto");
+      const preview = document.getElementById("preview-foto");
+      const btnEliminar = document.getElementById("btn-eliminar-foto");
+
+      if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          preview.src = e.target.result;
+          preview.style.display = "block";
+          localStorage.setItem("fotoPerfil", e.target.result);
+          btnEliminar.style.display = "inline-block";
+        };
+        reader.readAsDataURL(input.files[0]);
+      }
+    }
+
+    function eliminarFoto() {
+      const preview = document.getElementById("preview-foto");
+      const btnEliminar = document.getElementById("btn-eliminar-foto");
+
+      preview.src = "";
+      preview.style.display = "none";
+      localStorage.removeItem("fotoPerfil");
+      btnEliminar.style.display = "none";
+    }
+
+    // Cargar datos guardados al iniciar
+    window.onload = function() {
+      // Descripción
+      const descripcionGuardada = localStorage.getItem("descripcionUsuario");
+      if (descripcionGuardada) {
+        document.getElementById("descripcion").value = descripcionGuardada;
+        document.getElementById("btn-guardar").disabled = true;
+        document.getElementById("btn-borrar").style.display = "inline-block";
+      }
+
+      // Foto de perfil
+      const fotoGuardada = localStorage.getItem("fotoPerfil");
+      if (fotoGuardada) {
+        const preview = document.getElementById("preview-foto");
+        preview.src = fotoGuardada;
+        preview.style.display = "block";
+        document.getElementById("btn-eliminar-foto").style.display = "inline-block";
+      }
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Carrito de Compras — Corban Tecnologias</title>
+
+  <link rel="icon" href="img/icono.png" type="image/x-icon">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img src="img/Logo.png" alt="Logo de Corban Tecnologias" class="logo">
+      <div>
+        <h1>Corban Tecnologias</h1>
+        <h2>La Metrópolis de la Computación</h2>
+      </div>
+    </div>
+  </header>
+
+  <nav>
+    <a href="ventas.html">Inicio</a>
+    <a href="carrito.html" class="activo">Carrito (<span id="contador-carrito">0</span>)</a>
+  </nav>
+
+  <div class="contenedor-regresar">
+    <a href="ventas.html" class="btn-regresar-limpio">← Regresar</a>
+  </div>
+
+  <main class="carrito-layout">
+    <section class="carrito">
+      <h2>Productos en tu carrito</h2>
+      <div class="carrito-items"></div>
+
+      <button class="btn-vaciar">Vaciar carrito</button>
+    </section>
+
+    <aside class="resumen-compra">
+      <h3>Resumen de compra</h3>
+
+      <div class="resumen-detalle">
+
+        <div class="fila">
+          <span>Productos</span>
+          <span class="subtotal">$0.00 MXN</span>
+        </div>
+
+        <div class="fila">
+          <span>Envío</span>
+          <span class="envio">$0.00 MXN</span>
+        </div>
+
+        <div class="fila total">
+          <strong>Total</strong>
+          <strong class="total-final">$0.00 MXN</strong>
+        </div>
+
+        <button class="btn-comprar">Continuar compra</button>
+
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>© 2025 Corban Tecnologias - Todos los derechos reservados</p>
+  </footer>
+
+  <script src="carrito.js"></script>
+
+  <!-- ✔ SE AGREGA ESTA LÍNEA (NO CAMBIA DISEÑO) -->
+  <script>
+    actualizarContadorCarrito();
+  </script>
+  
+
+</body>
+</html>

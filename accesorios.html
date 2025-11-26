@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="icon" href="img/icono.png" type="image/x-icon">
+  <title>Accesorios de Cómputo | Corban Tecnologias</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo-container">
+      <img src="img/Logo.png" alt="Logo" class="logo">
+      <div>
+        <h1>Corban Tecnologias</h1>
+        <h2>La Metrópolis de la Computación</h2>
+      </div>
+    </div>
+  </header>
+
+  <!-- NAV -->
+  <nav>
+    <a href="equipos.html">Equipos</a>
+    <a href="soporte.html">Soporte Técnico</a>
+    <a href="carrito.html">Carrito (<span id="contador-carrito">0</span>)</a>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <div class="contenido-principal">
+    
+    <!-- MENÚ LATERAL -->
+    <aside class="menu-categorias">
+
+        <!-- NUEVO BOTÓN REGRESAR -->
+        <a href="equipos.html" class="btn-regresar">← Regresar</a>
+
+        <h3>Categorías</h3>
+        <ul>
+            <li><a href="pcgaming.html">PC Gaming</a></li>
+            <li><a href="accesorios.html" class="activo">Accesorios de cómputo</a></li>
+            <li><a href="componentes.html">Componentes</a></li>
+            <li><a href="impresoras.html">Impresoras y escáneres</a></li>
+            <li><a href="almacenamiento.html">Almacenamiento</a></li>
+            <li><a href="laptops.html">Laptops</a></li>
+            <li><a href="reguladores.html">Reguladores y No Break</a></li>
+            <li><a href="redes.html">Redes y conexión</a></li>
+            <li><a href="monitores.html">Monitores</a></li>
+        </ul>
+    </aside>
+
+    <!-- CATÁLOGO DE LA CATEGORÍA -->
+    <main class="seccion-catalogo">
+        <h2>Catálogo: Accesorios de Cómputo</h2>
+        <div class="lista-productos">
+
+          <!-- Producto 1 -->
+          <div class="card-promocional">
+            <img src="img/mouse gamer.jpeg" alt="Mouse Gamer">
+            <div class="info-promocional">
+              <h3>Mouse Gamer EWEADN G5</h3>
+              <div class="precio-descuento">
+                <span class="precio-original">$899 MXN</span>
+                <span class="precio-final">$699 MXN</span>
+                <span class="descuento">22% OFF</span>
+              </div>
+              <a href="mouse_gamer.html" class="btn-detalle">Ver producto</a>
+              <button class="btn agregar-carrito" 
+                      data-nombre="Mouse Gamer EWEADN G5" 
+                      data-precio="699" 
+                      data-imagen="img/mouse gamer.jpeg">Añadir al Carrito</button>
+            </div>
+          </div>
+
+          <!-- Producto 2 -->
+          <div class="card-promocional">
+            <img src="img/auricular_gamer.jpeg" alt="Auriculares Gamer">
+            <div class="info-promocional">
+              <h3>Auriculares HyperX Cloud III</h3>
+              <div class="precio-descuento">
+                <span class="precio-original">$3,499 MXN</span>
+                <span class="precio-final">$2,799 MXN</span>
+                <span class="descuento">20% OFF</span>
+              </div>
+              <a href="auriculares_hyperx.html" class="btn-detalle">Ver producto</a>
+              <button class="btn agregar-carrito" 
+                      data-nombre="Auriculares HyperX Cloud III" 
+                      data-precio="2799" 
+                      data-imagen="img/auricular_gamer.jpeg">Añadir al Carrito</button>
+            </div>
+          </div>
+
+        </div>
+    </main>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 Corban Tecnologias - Todos los derechos reservados</p>
+  </footer>
+
+  <!-- JS -->
+  <script src="script.js"></script>
+</body>
+</html>

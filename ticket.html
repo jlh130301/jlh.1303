@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Crear Ticket de Soporte</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="contenedor-regresar">
+  <a href="soporte.html" class="btn-regresar-limpio">← Regresar</a>
+</div>
+
+<main class="form-layout">
+  <h2>Crear Ticket de Soporte</h2>
+  <!-- Crear ticket -->
+<a href="ticket-soporte.html">
+  <button class="btn-primario">Crear ticket</button>
+</a>
+
+<!-- Mantenimiento Preventivo -->
+<a href="mantenimiento.html">
+  <button class="btn-primario">Solicitar servicio</button>
+</a>
+
+<!-- Asistencia Remota -->
+<a href="asistencia-remota.html">
+  <button class="btn-primario">Iniciar asistencia</button>
+</a>
+
+<!-- Garantías -->
+<a href="garantias.html">
+  <button class="btn-primario">Ver garantías</button>
+</a>
+
+
+  <form class="form-soporte">
+    <label>Nombre completo:</label>
+    <input type="text" required>
+
+    <label>Correo electrónico:</label>
+    <input type="email" required>
+
+    <label>Descripción del problema:</label>
+    <textarea rows="6" required></textarea>
+
+    <button type="submit" class="btn">Enviar ticket</button>
+  </form>
+</main>
+
+</body>
+</html>
